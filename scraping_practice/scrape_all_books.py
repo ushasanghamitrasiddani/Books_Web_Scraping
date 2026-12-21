@@ -60,14 +60,9 @@ def scrape_page(url):
 
 all_books = []
 
-# Deliberately broken URLs to test error handling (remove or comment out after testing)
-test_urls = [
-    "https://books.toscrape.com/catalogue/page-999.html",      # Triggers 404 status code
-    "https://this-site-does-not-exist-12345.com/page-1.html",  # Triggers connection error
-    "https://books.toscrape.com/catalogue/page-1.html"         # Valid page
-]
+urls = [f"https://books.toscrape.com/catalogue/page-{page}.html" for page in range(1, 51)]
 
-for url in test_urls:
+for url in urls:
     books_found = scrape_page(url)
     all_books.extend(books_found)
     time.sleep(1)
